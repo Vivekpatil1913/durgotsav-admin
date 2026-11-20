@@ -1,7 +1,7 @@
 import {
   AlertTriangle, Award, BarChart3, ExternalLink, FileText, Globe, HelpCircle, Images,
   Headphones, Inbox, KeyRound, LayoutDashboard, LogOut, Map, Menu, MessageSquareQuote, PanelLeftClose, PanelLeftOpen,
-  Settings, ShieldCheck, Users, UserCog, X, ShieldOff, Trophy, ListChecks, Landmark, SlidersHorizontal,
+  Settings, ShieldCheck, Users, UserCog, X, ShieldOff, Trophy, ListChecks, Landmark, SlidersHorizontal, FileSpreadsheet,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
@@ -23,7 +23,8 @@ export const NAV = [
     group: "Participation",
     items: [
       { to: "/moderation",    label: "Photo review",   icon: ShieldCheck, perm: ["moderation"] },
-      { to: "/registrations", label: "Registrations",  icon: Users,       perm: ["registrations"] },
+      { to: "/registrations", label: "Registrations",  icon: Users,       perm: ["registrations"], end: true },
+      { to: "/registrations/import", label: "Bulk import", icon: FileSpreadsheet, perm: ["registrations"] },
       { to: "/certificates",  label: "Certificates",   icon: Award,       perm: ["certificates"] },
       { to: "/districts",     label: "District stats", icon: BarChart3,   perm: ["dashboard"] },
     ],

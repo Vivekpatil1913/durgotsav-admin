@@ -2623,3 +2623,59 @@ path.donut__slice {
     grid-column: 1;
   }
 }
+
+/* ---------------------------------------------------------------- bulk registration import */
+.import-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.import-file input[type="file"] {
+  display: none;
+}
+.import-progress {
+  display: grid;
+  gap: 6px;
+}
+.import-progress small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.import-progress__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+.import-progress__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: width 400ms ease;
+}
+.import-progress__track.is-indeterminate span {
+  position: absolute;
+  width: 35%;
+  animation: import-progress-slide 1.2s ease-in-out infinite;
+}
+@keyframes import-progress-slide {
+  from { left: -35%; }
+  to { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .import-progress__track.is-indeterminate span {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.4;
+  }
+}
+.text-success {
+  color: var(--success);
+}
+.text-danger {
+  color: var(--danger);
+}

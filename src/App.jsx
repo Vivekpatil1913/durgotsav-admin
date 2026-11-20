@@ -9,6 +9,7 @@ import Login from "./pages/Login.jsx";
 const Dashboard     = lazy(() => import("./pages/Dashboard.jsx"));
 const Registrations = lazy(() => import("./pages/Registrations.jsx"));
 const Moderation    = lazy(() => import("./pages/Moderation.jsx"));
+const RegistrationImport = lazy(() => import("./pages/RegistrationImport.jsx"));
 const Certificates  = lazy(() => import("./pages/Certificates.jsx"));
 const Districts     = lazy(() => import("./pages/Districts.jsx"));
 const CityStats     = lazy(() => import("./pages/CityStats.jsx"));
@@ -55,6 +56,7 @@ export default function App() {
                 <Route index element={<Dashboard />} />
                 <Route path="moderation"    element={<Moderation />} />
                 <Route path="registrations" element={<Registrations />} />
+                <Route path="registrations/import" element={<Protected perm={["registrations", "read"]}><RegistrationImport /></Protected>} />
                 <Route path="certificates"  element={<Certificates />} />
                 <Route path="districts"     element={<Districts />} />
                 <Route path="city-stats"    element={<CityStats />} />

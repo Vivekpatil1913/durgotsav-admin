@@ -1,5 +1,5 @@
 import {
-  AlertTriangle, CalendarDays, Clock, Images, Inbox, ShieldCheck,
+  AlertTriangle, CalendarDays, Clock, FileSpreadsheet, Images, Inbox, ShieldCheck,
   Users, Video, XCircle,
 } from "lucide-react";
 import { useState } from "react";
@@ -369,7 +369,8 @@ function CityStatsPanel({ districtList }) {
 
 // ---------------------------------------------------------------- Dashboard
 export default function Dashboard() {
-  const { admin } = useAuth();
+  const { admin, hasPermission, hasExplicitPermission } = useAuth();
+  const canImport = hasPermission("registrations", "write") && hasExplicitPermission("moderation_bulk");
   const navigate  = useNavigate();
 
   // Main dashboard stats
@@ -388,9 +389,16 @@ export default function Dashboard() {
         title={`Welcome, ${admin.name.split(" ")[0]}`}
         subtitle={`Live overview of Durgotsav ${EDITION_YEAR} participation.`}
         actions={
-          <Link to="/moderation" className="btn btn--primary">
-            <ShieldCheck size={16} /> Review photos {t.pending ? `(${fmtNumber(t.pending)})` : ""}
-          </Link>
+          <>
+            {canImport && (
+              <Link to="/registrations/import?new=1" className="btn btn--ghost">
+                <FileSpreadsheet size={16} /> Import Excel
+              </Link>
+            )}
+            <Link to="/moderation" className="btn btn--primary">
+              <ShieldCheck size={16} /> Review photos {t.pending ? `(${fmtNumber(t.pending)})` : ""}
+            </Link>
+          </>
         }
       />
       {error && <div className="alert alert--error">{error.message}</div>}

@@ -1,4 +1,6 @@
-import { AlertTriangle, Download, Search, Star, Trash2 } from "lucide-react";
+import { AlertTriangle, Download, FileSpreadsheet, Search, Star, Trash2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { downloadImportTemplate } from "../components/ImportDrawer.jsx";
 import { useEffect, useState } from "react";
 import { BulkBar } from "../components/BulkBar.jsx";
 import { RegistrationDrawer } from "../components/RegistrationDrawer.jsx";
@@ -93,7 +95,13 @@ export default function Registrations() {
         title="Registrations"
         crumbs={["Participation"]}
         subtitle="Every participant submission. Click a row to review, edit or verify."
-        actions={hasPermission("reports", "write") && <button type="button" className="btn btn--ghost" onClick={exportCsv} disabled={exporting}><Download size={16} /> {exporting ? "Exporting…" : "Export CSV"}</button>}
+        actions={(
+          <>
+            <button type="button" className="btn btn--ghost" onClick={() => downloadImportTemplate(toast)}><Download size={16} /> Download sample template</button>
+            {hasPermission("registrations", "write") && canBulk && <Link to="/registrations/import?new=1" className="btn btn--ghost"><FileSpreadsheet size={16} /> Import Excel</Link>}
+            {hasPermission("reports", "write") && <button type="button" className="btn btn--ghost" onClick={exportCsv} disabled={exporting}><Download size={16} /> {exporting ? "Exporting…" : "Export CSV"}</button>}
+          </>
+        )}
       />
 
       <div className="resource-tabs">
