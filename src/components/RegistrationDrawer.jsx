@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useUi } from "../context/UiContext.jsx";
 import { api, apiError, assetUrl, downloadFile } from "../lib/api.js";
 import { fmtDateTime, participantLine, STATUS } from "../lib/format.js";
+import { Photo } from "./Photo.jsx";
 import { Badge, Drawer, Field, Spinner } from "./ui.jsx";
 
 // The certificate is generated only when an admin approves (after checking the photo and details); its email and SMS
@@ -310,7 +311,7 @@ export function RegistrationDrawer({ id, lookups, onClose, onChanged, onReviewed
             <div className="reg-detail__photos">
               {current && (
                 <figure className="photo-main">
-                  <a href={assetUrl(current.image_path)} target="_blank" rel="noopener noreferrer"><img src={assetUrl(current.image_path)} alt={`Photo submitted by ${r.name}`} /></a>
+                  <a href={assetUrl(current.image_path)} target="_blank" rel="noopener noreferrer"><Photo key={current.id} sources={[current.image_path, current.thumb_path]} loadOriginal={async () => current.original_url} alt={`Photo submitted by ${r.name}`} /></a>
                   <figcaption>
                     <span>{current.width}×{current.height} · {Math.round((current.size_bytes || 0) / 1024)} KB{current.ai_score != null ? ` · 2025 AI score ${current.ai_score}` : ""}</span>
                   </figcaption>
@@ -318,7 +319,7 @@ export function RegistrationDrawer({ id, lookups, onClose, onChanged, onReviewed
               )}
               {second && (
                 <figure className="photo-main photo-main--second">
-                  <a href={assetUrl(second.image_path)} target="_blank" rel="noopener noreferrer"><img src={assetUrl(second.image_path)} alt={`Second photo submitted by ${r.name}`} /></a>
+                  <a href={assetUrl(second.image_path)} target="_blank" rel="noopener noreferrer"><Photo key={second.id} sources={[second.image_path, second.thumb_path]} loadOriginal={async () => second.original_url} alt={`Second photo submitted by ${r.name}`} /></a>
                   <figcaption>
                     <span>Second photo · {second.width}×{second.height} · {Math.round((second.size_bytes || 0) / 1024)} KB</span>
                   </figcaption>
@@ -327,7 +328,7 @@ export function RegistrationDrawer({ id, lookups, onClose, onChanged, onReviewed
               {earlier.length > 0 && (
                 <div className="photo-history">
                   <span className="muted">Earlier submissions</span>
-                  {earlier.map((p) => <a key={p.id} href={assetUrl(p.image_path)} target="_blank" rel="noopener noreferrer"><img src={assetUrl(p.thumb_path)} alt="Earlier photo" /></a>)}
+                  {earlier.map((p) => <a key={p.id} href={assetUrl(p.image_path)} target="_blank" rel="noopener noreferrer"><Photo sources={[p.thumb_path, p.image_path]} alt="Earlier photo" /></a>)}
                 </div>
               )}
             </div>

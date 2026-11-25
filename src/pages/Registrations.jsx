@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { downloadImportTemplate } from "../components/ImportDrawer.jsx";
 import { useEffect, useState } from "react";
 import { BulkBar } from "../components/BulkBar.jsx";
+import { Photo } from "../components/Photo.jsx";
 import { RegistrationDrawer } from "../components/RegistrationDrawer.jsx";
 import { Badge, DataTable, PageHeader, Pagination, useSelection } from "../components/ui.jsx";
 import { EDITION_YEAR } from "../config/edition.js";
@@ -10,7 +11,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useUi } from "../context/UiContext.jsx";
 import { useDebounced, useFetch } from "../hooks/useFetch.js";
 import { clean, useLastPage, useQueryState } from "../hooks/useQueryState.js";
-import { apiError, assetUrl, downloadFile } from "../lib/api.js";
+import { apiError, downloadFile } from "../lib/api.js";
 import { fmtDateTime, participantLine, STATUS } from "../lib/format.js";
 
 const DEFAULTS = { q: "", status: "", division_id: "", district_id: "", taluka_id: "", fort_id: "", from: "", to: "", duplicates: "", featured: "", trashed: "", sort: "created_at", dir: "desc", limit: "10", page: "1" };
@@ -52,7 +53,7 @@ export default function Registrations() {
   const talukas = f.district_id ? (lookups.talukas ?? []).filter((t) => String(t.district_id) === f.district_id) : [];
 
   const columns = [
-    { key: "photo", label: "", width: 64, render: (r) => r.thumb_path ? <img className="thumb" src={assetUrl(r.thumb_path)} alt="" loading="lazy" /> : <span className="thumb thumb--empty" /> },
+    { key: "photo", label: "", width: 64, render: (r) => r.thumb_path ? <Photo key={r.thumb_path} className="thumb" sources={[r.thumb_path]} alt="" /> : <span className="thumb thumb--empty" /> },
     { key: "registration_no", sortKey: "registration_no", label: "Reg. no", render: (r) => <span className="mono">{r.registration_no}</span> },
     { key: "name", sortKey: "name", label: "Participant", render: (r) => (
       <div className="cell-stack">

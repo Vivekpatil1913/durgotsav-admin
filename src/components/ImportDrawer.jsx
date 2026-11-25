@@ -155,7 +155,7 @@ export function ImportDrawer({ open, importId, onClose, onChanged }) {
             </div>}
           </Field>
 
-          <Field label="Photos ZIP (optional)" error={errors.photos} hint="Only when the sheet uses Photo File Name: one .zip holding those photos (JPG / PNG / WebP, each under 5 MB).">
+          <Field label="Photos ZIP (optional)" error={errors.photos} hint="Only when the sheet uses Photo File Name: one .zip holding those photos (JPG / PNG / WebP).">
             {(p) => <div className="import-file">
               <input id={p.id} ref={zipInput} type="file" accept=".zip,application/zip" onChange={(e) => setZip(e.target.files?.[0] ?? null)} />
               <button type="button" className="btn btn--ghost" onClick={() => zipInput.current?.click()}><FileArchive size={16} /> Choose ZIP</button>

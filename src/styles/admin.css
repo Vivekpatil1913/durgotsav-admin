@@ -1660,6 +1660,72 @@ button.stat-card:hover {
 .photo-card__img:hover img {
   transform: scale(1.04);
 }
+.photo-card__frame {
+  position: relative;
+  display: grid;
+}
+.photo-card__retry {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  background: var(--surface);
+}
+/* Photo.jsx: shimmer while loading, words instead of a broken image when nothing could be loaded */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.photo--loading {
+  min-height: 44px;
+  background: linear-gradient(90deg, #efe9e0, #f7f3ed, #efe9e0);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.photo--loading img {
+  opacity: 0;
+}
+.photo__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 44px;
+  background: #efe9e0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.photo-main .photo--loading,
+.photo-main .photo__error {
+  min-height: 240px;
+  border-radius: var(--radius);
+}
+.thumb.photo {
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+}
+.thumb.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb.photo .photo__error,
+.photo-history .photo__error {
+  font-size: 0;
+}
+.photo-history .photo {
+  width: 54px;
+  height: 54px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo--loading {
+    animation: none;
+  }
+}
 .photo-card__zoom {
   position: absolute;
   right: 10px;

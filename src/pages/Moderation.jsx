@@ -2,16 +2,40 @@ import { AlertTriangle, CheckCircle2, Copy, Expand, RotateCcw, XCircle } from "l
 import { useCallback, useRef, useState } from "react";
 import { BulkBar } from "../components/BulkBar.jsx";
 import { confirmReview, RegistrationDrawer } from "../components/RegistrationDrawer.jsx";
+import { Photo } from "../components/Photo.jsx";
 import { EmptyState, PageHeader, Pagination, Spinner, useSelection } from "../components/ui.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useUi } from "../context/UiContext.jsx";
 import { useFetch } from "../hooks/useFetch.js";
 import { clean, useLastPage, useQueryState } from "../hooks/useQueryState.js";
-import { api, apiError, assetUrl } from "../lib/api.js";
+import { api, apiError, originalPhotoUrl } from "../lib/api.js";
 import { fmtNumber, timeAgo } from "../lib/format.js";
 
 // The certificate is generated only on approval; its email and SMS are queued then
 const QUICK_TOAST = { verify: "Certificate generated", mark_duplicate: "Marked as duplicate", reset: "Moved back to pending" };
+
+// One card's photo: thumbnail, else the display copy, else the original. "Try again" sits beside the open button, since
+// a button cannot hold another one.
+function CardPhoto({ r, onOpen }) {
+  const [failed, setFailed] = useState(false);
+  const [round, setRound] = useState(0);
+  return (
+    <div className="photo-card__frame">
+      <button type="button" className="photo-card__img" onClick={onOpen} aria-label={`Open ${r.registration_no}`}>
+        {r.photo_id ? (
+          <Photo key={round} sources={[r.thumb_path, r.image_path]} loadOriginal={() => originalPhotoUrl(r.id, r.photo_id)}
+            alt={`Submission by ${r.name}`} onStatus={(s) => setFailed(s === "failed")} />
+        ) : <span>No photo</span>}
+        <Expand size={16} className="photo-card__zoom" aria-hidden="true" />
+      </button>
+      {failed && (
+        <button type="button" className="btn btn--ghost btn--sm photo-card__retry" onClick={() => { setFailed(false); setRound(round + 1); }}>
+          <RotateCcw size={14} /> Try again
+        </button>
+      )}
+    </div>
+  );
+}
 
 // Photo-first review queue (the 2025 "प्रतिमा निवडा" screen, extended with reject / request-info).
 export default function Moderation() {
@@ -131,10 +155,7 @@ export default function Moderation() {
                 </label>
               )}
               {(r.duplicate_of_photo_id || r.status === "duplicate") && <span className="photo-card__dup" title={r.status === "duplicate" ? "Marked as duplicate by an admin" : "Matches an earlier photo"}><AlertTriangle size={13} /> Duplicate</span>}
-              <button type="button" className="photo-card__img" onClick={() => open(r.id)} aria-label={`Open ${r.registration_no}`}>
-                {r.thumb_path ? <img src={assetUrl(r.thumb_path)} alt={`Submission by ${r.name}`} loading="lazy" /> : <span>No photo</span>}
-                <Expand size={16} className="photo-card__zoom" aria-hidden="true" />
-              </button>
+              <CardPhoto key={r.photo_id} r={r} onOpen={() => open(r.id)} />
               <div className="photo-card__body">
                 <strong className="mr">{r.name}</strong>
                 <small className="mr">{[r.taluka, r.district, r.fort].filter(Boolean).join(" · ") || r.country}</small>
