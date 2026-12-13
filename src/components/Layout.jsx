@@ -2,6 +2,7 @@ import {
   AlertTriangle, Award, BarChart3, ExternalLink, FileText, Globe, HelpCircle, Images,
   Headphones, Inbox, KeyRound, LayoutDashboard, LogOut, Map, Menu, MessageSquareQuote, PanelLeftClose, PanelLeftOpen,
   Settings, ShieldCheck, Users, UserCog, X, ShieldOff, Trophy, ListChecks, Landmark, SlidersHorizontal, FileSpreadsheet,
+  Cloud,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
@@ -52,6 +53,7 @@ export const NAV = [
     group: "Content",
     items: [
       { to: "/website-gallery",        label: "Website Gallery",  icon: Images,             perm: ["website_gallery"] },
+      { to: "/s3-library",             label: "S3 Photo Library", icon: Cloud,              perm: ["s3_library"]      },
       { to: "/content/forts",          label: "Forts",            icon: Map,                perm: ["forts"]           },
       { to: "/content/testimonials",   label: "Testimonials",     icon: MessageSquareQuote, perm: ["content"]         },
       { to: "/content/podcasts",       label: "Podcasts",         icon: Headphones,         perm: ["content"]         },

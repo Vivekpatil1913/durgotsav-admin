@@ -5,6 +5,19 @@ const n = new Intl.NumberFormat("en-IN");
 export const fmtDateTime = (v) => (v ? dt.format(new Date(v)) : "—");
 export const fmtDate = (v) => (v ? d.format(new Date(v.length === 10 ? `${v}T00:00:00+05:30` : v)) : "—");
 export const fmtNumber = (v) => n.format(Number(v) || 0);
+// 1 KB = 1024 bytes, as the S3 console shows sizes
+export function fmtBytes(v) {
+  const b = Number(v) || 0;
+  if (b < 1024) return `${b} B`;
+  const units = ["KB", "MB", "GB", "TB"];
+  let x = b / 1024;
+  let i = 0;
+  while (x >= 1024 && i < units.length - 1) {
+    x /= 1024;
+    i++;
+  }
+  return `${x >= 100 ? Math.round(x) : x.toFixed(1)} ${units[i]}`;
+}
 
 export function timeAgo(v) {
   if (!v) return "";

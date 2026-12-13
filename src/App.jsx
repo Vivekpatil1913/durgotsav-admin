@@ -24,6 +24,7 @@ const AwardNominations = lazy(() => import("./pages/award/AwardNominations.jsx")
 const AwardNominationDetail = lazy(() => import("./pages/award/AwardNominationDetail.jsx"));
 const AwardSettings = lazy(() => import("./pages/award/AwardSettings.jsx"));
 const WebsiteGallery = lazy(() => import("./pages/WebsiteGallery.jsx"));
+const S3Library     = lazy(() => import("./pages/S3Library.jsx"));
 
 function Loading() {
   return <div className="page-loading"><Spinner size={22} /></div>;
@@ -63,6 +64,7 @@ export default function App() {
                 <Route path="website-gallery" element={
                   <Protected perm={["website_gallery", "read"]}><WebsiteGallery /></Protected>
                 } />
+                <Route path="s3-library" element={<Protected perm={["s3_library", "read"]}><S3Library /></Protected>} />
                 <Route path="content/:resource" element={<ResourcePage />} />
 
                 {/* शिवदुर्ग भूषण पुरस्कार */}
