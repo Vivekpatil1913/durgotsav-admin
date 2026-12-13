@@ -17,6 +17,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { useUi } from "../context/UiContext.jsx";
 import { useDebounced, useFetch } from "../hooks/useFetch.js";
 import { clean, useLastPage, useQueryState } from "../hooks/useQueryState.js";
+import { Photo } from "../components/Photo.jsx";
 import { api, apiError, assetUrl, SITE_URL } from "../lib/api.js";
 import { fmtDateTime, fmtNumber, PARTICIPANT_TYPES } from "../lib/format.js";
 
@@ -373,7 +374,7 @@ export default function WebsiteGallery() {
                 aria-label={`Preview photo by ${r.participant_name}`}
               >
                 {r.thumb_path ? (
-                  <img src={assetUrl(r.thumb_path)} alt={`Submission by ${r.participant_name}`} loading="lazy" />
+                  <Photo key={r.thumb_path} sources={[r.thumb_path, r.image_path]} alt={`Submission by ${r.participant_name}`} />
                 ) : (
                   <span>No photo</span>
                 )}
