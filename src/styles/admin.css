@@ -1244,6 +1244,65 @@ select.input {
   outline-offset: 1px;
   border-color: var(--brand);
 }
+/* Numbered pages + "Go to page" (S3 Photo Library) */
+.pagination--numbered {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+.pagination--numbered .pagination__nav {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pagination__sep {
+  margin: 0 8px;
+  color: var(--text-3);
+}
+.pagination__num {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pagination__num:hover:not(.is-current) {
+  border-color: var(--brand);
+  color: var(--text-1);
+}
+.pagination__num.is-current {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: #fff;
+  cursor: default;
+}
+.pagination__gap {
+  padding: 0 2px;
+  color: var(--text-3);
+}
+.pagination__go {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+.pagination__go-input {
+  width: 64px;
+}
+@media (max-width: 720px) {
+  .pagination--numbered {
+    justify-content: center;
+  }
+  .pagination--numbered .pagination__info {
+    width: 100%;
+    text-align: center;
+  }
+}
 .share {
   display: flex;
   align-items: center;
@@ -2784,12 +2843,65 @@ path.donut__slice {
 .s3lib__failures code {
   word-break: break-all;
 }
+/* The whole file name, wrapped (names hold the date, participant and number the admin looks for) */
 .s3lib__name {
-  overflow: hidden;
   font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.s3lib__counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-size: 13px;
+}
+.s3lib__count {
+  display: grid;
+  gap: 2px;
+}
+.s3lib__count span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+.s3lib__count strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.s3lib__count--live strong {
+  color: var(--success);
+}
+.s3lib__count-when {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: 12px;
+}
+.s3lib__count-when > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.s3lib__page-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 13px;
   white-space: nowrap;
-  text-overflow: ellipsis;
+}
+.s3lib__page-size .input {
+  width: auto;
+  min-width: 72px;
 }
 .s3lib__noimg {
   display: grid;
@@ -2850,5 +2962,8 @@ path.donut__slice {
 @media (max-width: 640px) {
   .s3lib__info {
     flex-wrap: wrap;
+  }
+  .s3lib__count-when {
+    margin-left: 0;
   }
 }

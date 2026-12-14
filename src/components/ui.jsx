@@ -85,7 +85,7 @@ export function Drawer({ open, onClose, title, children, footer, wide, actions }
   );
 }
 
-export function Pagination({ meta, onPage, jump = true }) {
+export function Pagination({ meta, onPage, jump = true, noun = "records", numbered = false }) {
   if (!meta) return null;
   // `capped`: the server stopped counting at `total` (more matches exist than can be browsed)
   const { page, totalPages, total, limit, capped } = meta;
@@ -98,9 +98,35 @@ export function Pagination({ meta, onPage, jump = true }) {
     if (!isNaN(p) && p >= 1 && p <= totalPages && p !== page) onPage(p);
   }
 
+  // `numbered`: page buttons (1 … 4 5 [6] 7 8 … 150) and a "Go to page [ ] Go" box, for lists with many pages
+  if (numbered) {
+    return (
+      <div className="pagination pagination--numbered">
+        <span className="pagination__info">
+          Page <strong>{fmtNumber(page)}</strong> of <strong>{fmtNumber(totalPages)}</strong>
+          <span className="pagination__sep" aria-hidden="true">·</span>
+          Showing <strong>{fmtNumber(from)}–{fmtNumber(to)}</strong> of <strong>{fmtNumber(total)}{more}</strong> {noun}
+        </span>
+        <nav className="pagination__nav" aria-label="Pages">
+          <button type="button" className="btn btn--outline btn--sm" disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={14} /> Previous</button>
+          {pageList(page, totalPages).map((p, i) =>
+            p === "…" ? <span key={`gap${i}`} className="pagination__gap" aria-hidden="true">…</span> : (
+              <button type="button" key={p} className={`pagination__num${p === page ? " is-current" : ""}`} aria-current={p === page ? "page" : undefined}
+                aria-label={`Page ${p}`} onClick={() => p !== page && onPage(p)}>
+                {fmtNumber(p)}
+              </button>
+            ),
+          )}
+          <button type="button" className="btn btn--outline btn--sm" disabled={page >= totalPages} onClick={() => onPage(page + 1)}>Next <ChevronRight size={14} /></button>
+        </nav>
+        {totalPages > 1 && <PageJump key={page} page={page} totalPages={totalPages} onPage={onPage} />}
+      </div>
+    );
+  }
+
   return (
     <div className="pagination">
-      <span className="pagination__info">Showing <strong>{fmtNumber(from)}–{fmtNumber(to)}</strong> of <strong>{fmtNumber(total)}{more}</strong> records</span>
+      <span className="pagination__info">Showing <strong>{fmtNumber(from)}–{fmtNumber(to)}</strong> of <strong>{fmtNumber(total)}{more}</strong> {noun}</span>
       <div className="pagination__nav">
         <button type="button" className="btn btn--outline btn--sm" disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={14} /> Previous</button>
         <span className="pagination__page">
@@ -121,6 +147,48 @@ export function Pagination({ meta, onPage, jump = true }) {
         <button type="button" className="btn btn--outline btn--sm" disabled={page >= totalPages} onClick={() => onPage(page + 1)}>Next <ChevronRight size={14} /></button>
       </div>
     </div>
+  );
+}
+
+// First, last and the two either side of the current page, with … between: never a loop over every page
+function pageList(page, totalPages) {
+  const pages = [];
+  for (const p of [1, page - 2, page - 1, page, page + 1, page + 2, totalPages]) {
+    const last = pages[pages.length - 1] ?? 0;
+    if (p < 1 || p > totalPages || p <= last) continue;
+    if (last && p - last > 1) pages.push("…");
+    pages.push(p);
+  }
+  return pages;
+}
+
+// "Go to page [ ] of 150 [Go]": any page in one step (Enter or the Go button)
+function PageJump({ page, totalPages, onPage }) {
+  const [value, setValue] = useState("");
+  const n = Number(value);
+  const valid = Number.isInteger(n) && n >= 1 && n <= totalPages;
+  function submit(e) {
+    e.preventDefault();
+    if (valid && n !== page) onPage(n);
+  }
+  return (
+    <form className="pagination__go" onSubmit={submit}>
+      <label htmlFor="pagination-go">Go to page</label>
+      <input
+        id="pagination-go"
+        type="number"
+        inputMode="numeric"
+        className="pagination__jump-input pagination__go-input"
+        min={1}
+        max={totalPages}
+        step={1}
+        placeholder={String(page)}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
+      <span>of {fmtNumber(totalPages)}</span>
+      <button type="submit" className="btn btn--primary btn--sm" disabled={!valid}>Go</button>
+    </form>
   );
 }
 
