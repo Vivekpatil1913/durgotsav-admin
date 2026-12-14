@@ -2959,6 +2959,109 @@ path.donut__slice {
 .photo-card__actions .icon-btn {
   flex: none;
 }
+
+/* Website order: photos shown first / last on the website */
+.s3lib__order-head {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 12px;
+}
+.s3lib__order-head > p {
+  margin: 0;
+  font-size: 13px;
+}
+.s3lib__order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--brand-50);
+  color: var(--brand-600, #a14d12);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.s3lib__order-chip.is-off {
+  background: var(--surface-sunken, #ede7de);
+  color: var(--text-2);
+}
+.s3lib__order-actions {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.s3lib__order-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.photo-card__actions .s3lib__order-row .btn {
+  flex: none;
+}
+.s3lib__order-go {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.s3lib__order-go .input {
+  height: 32px;
+  min-width: 0;
+  padding: 0 8px;
+}
+.s3lib__place-overlay {
+  z-index: 90;
+}
+.s3lib__place {
+  width: min(500px, 100%);
+}
+.s3lib__place-lists {
+  margin-top: 12px;
+}
+.s3lib__place-where {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.s3lib__place-where label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.s3lib__place-where input[type="radio"] {
+  accent-color: var(--brand);
+}
+.s3lib__place-at .input {
+  width: 96px;
+  height: 32px;
+}
+.dialog .s3lib__place-note {
+  margin-top: 14px;
+  font-size: 13px;
+  text-align: left;
+}
+.dialog .s3lib__place-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--warning-50);
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+}
 @media (max-width: 640px) {
   .s3lib__info {
     flex-wrap: wrap;
